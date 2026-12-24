@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    HGSoft Gunsaw Mobile: build-time Harmony weaver.
+    Runs on Unity's MonoBleedingEdge (same runtime family BepInEx/HarmonyX target),
+    lets HarmonyX build every patched method body, and writes those bodies into the
+    IL2CPP player assemblies so the multiplayer mod works without runtime detours.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>GunsawWeaver</AssemblyName>
+    <RootNamespace>HGSoft.GunsawWeaver</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\out\weaver\</OutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony"><HintPath>..\ThirdParty\BepInEx-core\0Harmony.dll</HintPath></Reference>
+    <Reference Include="Mono.Cecil"><HintPath>..\ThirdParty\BepInEx-core\Mono.Cecil.dll</HintPath></Reference>
+    <Reference Include="Mono.Cecil.Rocks"><HintPath>..\ThirdParty\BepInEx-core\Mono.Cecil.Rocks.dll</HintPath></Reference>
+    <Reference Include="MonoMod.Utils"><HintPath>..\ThirdParty\BepInEx-core\MonoMod.Utils.dll</HintPath></Reference>
+    <Reference Include="MonoMod.RuntimeDetour"><HintPath>..\ThirdParty\BepInEx-core\MonoMod.RuntimeDetour.dll</HintPath></Reference>
+    <!-- the mod's plugin types derive from BepInEx types; needed to load them while weaving -->
+    <Reference Include="BepInEx"><HintPath>..\ThirdParty\BepInEx-core\BepInEx.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

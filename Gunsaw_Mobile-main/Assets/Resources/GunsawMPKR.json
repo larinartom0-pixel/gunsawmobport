@@ -1,0 +1,836 @@
+{
+ "game": "Gunsaw Multiplayer",
+ "language": "ko",
+ "version": "1",
+ "entry_count": 138,
+ "translations": [
+  {
+   "category": "mp",
+   "english": "CUSTOM LEVEL",
+   "korean": "커스텀 레벨",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "NOT LOADED",
+   "korean": "불러오지 않음",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RELAY SERVER",
+   "korean": "릴레이 서버",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PUBLIC LOBBIES",
+   "korean": "공개 로비",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "NEW LOBBY",
+   "korean": "새 로비",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "LOBBY NAME",
+   "korean": "로비 이름",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Search lobby settings...",
+   "korean": "로비 설정 검색...",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PRESETS",
+   "korean": "프리셋",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PASSWORD",
+   "korean": "비밀번호",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PVP",
+   "korean": "PVP",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "CAN GRAB",
+   "korean": "잡기 허용",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "ONLY UNCONSCIOUS",
+   "korean": "기절한 상대만",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "MAX PLAYERS",
+   "korean": "최대 인원",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "ALLOW RESPAWN",
+   "korean": "리스폰 허용",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RESPAWN AT START",
+   "korean": "시작 지점에서 리스폰",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RESPAWN DELAY",
+   "korean": "리스폰 대기",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RESPAWN WEAPON",
+   "korean": "리스폰 무기",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RESPAWN AMMO",
+   "korean": "리스폰 탄약",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "STARTING WEAPON",
+   "korean": "시작 무기",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "STARTING AMMO",
+   "korean": "시작 탄약",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "CONNECTION",
+   "korean": "연결 방식",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RELAY",
+   "korean": "릴레이",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "AUTO",
+   "korean": "자동",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "CREATE LOBBY",
+   "korean": "로비 만들기",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "CLOSE LOBBY",
+   "korean": "로비 닫기",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Welcome back,",
+   "korean": "다시 오신 걸 환영해요,",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "LOBBY PLAYERS",
+   "korean": "로비 플레이어",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "LOBBY PASSWORD",
+   "korean": "로비 비밀번호",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "LOBBY TEAMS",
+   "korean": "로비 팀",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "LOBBY SERVERS",
+   "korean": "로비 서버",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "LEAVE",
+   "korean": "나가기",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PLAY",
+   "korean": "플레이",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "LOAD",
+   "korean": "불러오기",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PASTE",
+   "korean": "붙여넣기",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SAVE",
+   "korean": "저장",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "CANCEL",
+   "korean": "취소",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "EDIT",
+   "korean": "편집",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RESET",
+   "korean": "초기화",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SETTINGS",
+   "korean": "설정",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "MULTIPLAYER",
+   "korean": "멀티플레이",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "ONLINE",
+   "korean": "온라인",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PING",
+   "korean": "핑",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PLAYER",
+   "korean": "플레이어",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "TEAMS",
+   "korean": "팀",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "NO TEAM",
+   "korean": "팀 없음",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "GUNGAME",
+   "korean": "건게임",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "BLACKOUT",
+   "korean": "정전",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PROP HUNT",
+   "korean": "숨바꼭질",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "CO-OP",
+   "korean": "협동",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "BRUTAL",
+   "korean": "브루탈",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Level editor",
+   "korean": "레벨 에디터",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Level",
+   "korean": "레벨",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Players",
+   "korean": "플레이어",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Password required",
+   "korean": "비밀번호 필요",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Enter the password to join this lobby.",
+   "korean": "이 로비에 들어가려면 비밀번호를 입력하세요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Join lobby",
+   "korean": "로비 참가",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Join Lobby On Another Server",
+   "korean": "다른 서버의 로비 참가",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "This lobby is on another server. Would you like to connect?",
+   "korean": "이 로비는 다른 서버에 있어요. 연결할까요?",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Yes",
+   "korean": "예",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "No...",
+   "korean": "아니요...",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Loading servers...",
+   "korean": "서버 불러오는 중...",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "No servers found.",
+   "korean": "서버를 찾지 못했어요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Parsing server list...",
+   "korean": "서버 목록 읽는 중...",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Loading custom levels...",
+   "korean": "커스텀 레벨 불러오는 중...",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "No levels found.",
+   "korean": "레벨을 찾지 못했어요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Search levels",
+   "korean": "레벨 검색",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Search weapons...",
+   "korean": "무기 검색...",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Search",
+   "korean": "검색",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "NO WEAPONS FOUND",
+   "korean": "무기를 찾지 못했어요",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SELECT WEAPON",
+   "korean": "무기 선택",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SORT: DATE",
+   "korean": "정렬: 날짜",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Type / to view the list of commands",
+   "korean": "/ 를 입력하면 명령어 목록이 보여요",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "MISSION LEADERBOARD",
+   "korean": "미션 순위표",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "NO ALIVE PLAYERS",
+   "korean": "살아 있는 플레이어 없음",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SPECTATING ",
+   "korean": "관전 중: ",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RESPAWN IN ",
+   "korean": "리스폰까지 ",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "UPDATE AVAILABLE:",
+   "korean": "업데이트 있음:",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Update available",
+   "korean": "업데이트 있음",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Reset lobby settings",
+   "korean": "로비 설정 초기화",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RESET LOBBY SETTINGS?",
+   "korean": "로비 설정을 초기화할까요?",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "No matching settings",
+   "korean": "일치하는 설정 없음",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "NUMBER OF LIVES",
+   "korean": "목숨 수",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PLAYER COLLISIONS",
+   "korean": "플레이어 충돌",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "NO NPCs",
+   "korean": "NPC 없음",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "UNIFORM HP",
+   "korean": "체력 통일",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "UHP VALUE",
+   "korean": "통일 체력 값",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "REGEN FACTOR",
+   "korean": "회복 배율",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "KICK FORCE",
+   "korean": "발차기 힘",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RUN SPEED",
+   "korean": "달리기 속도",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SWIM SPEED",
+   "korean": "수영 속도",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RELOAD SPEED",
+   "korean": "재장전 속도",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "OXYGEN USE",
+   "korean": "산소 소모",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RESTRICT LIGHT",
+   "korean": "조명 제한",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PROP HUNT TIME",
+   "korean": "숨바꼭질 시간",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PROP HUNT HUNTERS",
+   "korean": "술래 수",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PROP CHANGE COOLDOWN",
+   "korean": "변신 대기시간",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "STUN COOLDOWN",
+   "korean": "기절 대기시간",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "LOCATOR",
+   "korean": "탐지기",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "LOCATOR COOLDOWN",
+   "korean": "탐지기 대기시간",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SHOT PENALTY",
+   "korean": "사격 패널티",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SHOT HEALING",
+   "korean": "사격 회복",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "TELEKINESIS PENALTY",
+   "korean": "염력 패널티",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "TELEKINESIS INTERVAL",
+   "korean": "염력 간격",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "TEAMS CFG",
+   "korean": "팀 설정",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SAVE TEAMS",
+   "korean": "팀 저장",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SAVE CHAIN",
+   "korean": "체인 저장",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SAWTUNER",
+   "korean": "쏘튜너",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "RESET CHARACTER",
+   "korean": "캐릭터 초기화",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PRESET NAME",
+   "korean": "프리셋 이름",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SAVE LOCAL LEVEL",
+   "korean": "로컬 레벨 저장",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Level name",
+   "korean": "레벨 이름",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Custom level",
+   "korean": "커스텀 레벨",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Secret level",
+   "korean": "비밀 레벨",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Untitled",
+   "korean": "제목 없음",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "No description.",
+   "korean": "설명 없음.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Unknown date",
+   "korean": "날짜 모름",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Just started",
+   "korean": "방금 시작",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Graffiti",
+   "korean": "그래피티",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "GRAFFITI",
+   "korean": "그래피티",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "THE CHAIN IS EMPTY. ADD A WEAPON TO BEGIN.",
+   "korean": "체인이 비어 있어요. 무기를 추가하세요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "NO TEAMS YET. ADD A TEAM TO BEGIN.",
+   "korean": "아직 팀이 없어요. 팀을 추가하세요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Paste a level code first.",
+   "korean": "먼저 레벨 코드를 붙여넣으세요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "No level code pasted.",
+   "korean": "붙여넣은 레벨 코드가 없어요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Level code copied.",
+   "korean": "레벨 코드를 복사했어요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Level code is ready to save.",
+   "korean": "레벨 코드를 저장할 수 있어요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Clipboard does not contain a level code.",
+   "korean": "클립보드에 레벨 코드가 없어요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Enter a level name and code.",
+   "korean": "레벨 이름과 코드를 입력하세요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Wait for the editor to sync before saving.",
+   "korean": "저장하기 전에 에디터 동기화를 기다리세요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "The level JSON is invalid.",
+   "korean": "레벨 JSON이 올바르지 않아요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Open the browser to load levels.",
+   "korean": "브라우저를 열어 레벨을 불러오세요.",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "CHAT",
+   "korean": "채팅",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "PLAYERS",
+   "korean": "플레이어",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "MARK",
+   "korean": "표시",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "LAMP",
+   "korean": "헤드램프",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "SPRAY",
+   "korean": "스프레이",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "WHINE",
+   "korean": "신음",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "CARRY",
+   "korean": "업기",
+   "note": ""
+  },
+  {
+   "category": "mp",
+   "english": "Add a PNG/JPG no larger than 1 MiB and 1280x1280 to BepInEx/plugins/Graffiti",
+   "korean": "그래피티 사진이 없어요. 스프레이를 눌러 사진을 추가하세요",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+HGSoft Code Reuse License (HCRL) v1.0
+
+Copyright (c) 2026 DoubDu (HGSoft)
+
+1. Scope
+
+This license applies only to "HGSoft Code": source code written by and owned by DoubDu (HGSoft)
+for Gunsaw Mobile. In this repository that is:
+
+  - Assets/GunsawMobile/            (except Resources/GunsawKR.json, see section 5)
+  - Assets/Editor/HGGunsawMobileProjectSigning.cs
+  - Assets/Plugins/Android/HGAndroidHelper.java
+  - MultiplayerPort/Shims/
+  - MultiplayerPort/Weaver/
+  - MultiplayerPort/build_mp.ps1, MultiplayerPort/README_KO.md, MultiplayerPort/.gitignore
+  - BUILD_ANDROID_RELEASE.bat
+
+This license does NOT apply to:
+
+  - MultiplayerPort/GunsawMultiplayer/ and Assets/Resources/GunsawMPKR.json, which are a modified
+    version of Gunsaw Multiplayer Mod (Pan4ur and contributors) and are licensed under the
+    GNU General Public License v3.0 (see MultiplayerPort/GunsawMultiplayer/LICENSE), including the
+    files HGSoft added to that folder;
+  - the original Gunsaw game by Orsoniks: its source code, characters, artwork, sprites, textures,
+    music, sound effects, animations, text and other assets;
+  - any other third-party code or assets.
+
+2. Permissions
+
+Subject to section 3, you may, free of charge, for any purpose including commercial use:
+
+  - use, copy, modify, merge, and improve HGSoft Code;
+  - reverse engineer or decompile HGSoft-owned code;
+  - integrate HGSoft Code into other projects;
+  - distribute HGSoft Code, original or modified.
+
+These permissions apply to HGSoft Code whether or not it has been publicly released.
+You are not required to disclose the source code of your own project.
+
+3. Attribution
+
+When you use or distribute HGSoft Code or a modified version of it, include in an accessible place
+(for example your README, credits screen or source code comments):
+
+  Original developer: DoubDu (HGSoft)
+  Original project: Gunsaw Mobile
+
+4. No rights to the original game
+
+This license grants no rights to the original Gunsaw game, its source code or its assets, or to any
+other third-party intellectual property. Permission to reuse HGSoft Code is not permission to
+redistribute the original game or any part of it.
+
+5. Translation tables
+
+Assets/GunsawMobile/Resources/GunsawKR.json pairs the original game's English text with HGSoft's
+Korean translations. The Korean translations are licensed under this license; the English source
+text belongs to its rights holders and is not licensed here.
+
+6. No warranty
+
+HGSoft Code is provided "AS IS", without warranty of any kind, express or implied, including but
+not limited to the warranties of merchantability, fitness for a particular purpose and
+non-infringement. In no event shall the authors or copyright holders be liable for any claim,
+damages or other liability arising from, out of or in connection with HGSoft Code or its use.

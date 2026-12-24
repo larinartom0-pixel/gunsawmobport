@@ -1,0 +1,16 @@
+{
+  "servers": [
+    {
+      "address": "pl.expie.fun",
+      "location": "Poland"
+    },
+    {
+      "address": "ny.expie.fun",
+      "location": "USA"
+    },
+    {
+      "address": "msk.expie.fun",
+      "location": "Moscow (test until 09.11.26)"
+    }
+  ]
+}

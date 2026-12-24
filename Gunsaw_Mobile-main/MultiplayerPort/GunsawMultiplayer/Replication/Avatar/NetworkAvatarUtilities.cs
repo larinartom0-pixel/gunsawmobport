@@ -1,0 +1,632 @@
+using System.Globalization;
+using UnityEngine;
+
+internal static class NetworkAvatarUtilities
+{
+    private static Material fallbackTracerMaterial;
+    internal const float SnapshotInterval = 1f / 50f;
+    private static readonly Dictionary<string, Sprite> spriteCache = new();
+    private static readonly Dictionary<Sprite, string> spriteIdCache = new();
+    private static readonly Dictionary<Texture2D, string> textureSignatureCache = new();
+    
+    internal static LineRenderer AddFallbackTracer(GameObject visual)
+    {
+        var line = visual.AddComponent<LineRenderer>();
+        line.positionCount = 2;
+        line.useWorldSpace = true;
+        line.startWidth = 0.035f;
+        line.endWidth = 0.018f;
+        line.startColor = new Color(1f, 0.85f, 0.35f, 0.95f);
+        line.endColor = new Color(1f, 0.45f, 0.1f, 0.75f);
+        if (fallbackTracerMaterial == null)
+        {
+            var shader = Shader.Find("Sprites/Default");
+            if (shader != null) 
+                fallbackTracerMaterial = new Material(shader);
+        }
+        if (fallbackTracerMaterial != null) line.sharedMaterial = fallbackTracerMaterial;
+        line.sortingOrder = 100;
+        return line;
+    }
+    
+    internal static void HideChildrenOfDisabledHeadAccessories(Transform root)
+    {
+        if (root == null) return;
+        foreach (var renderer in root.GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (renderer == null || !renderer.enabled) continue;
+            var ancestor = renderer.transform.parent;
+            while (ancestor != null && ancestor != root)
+            {
+                var ancestorRenderer = ancestor.GetComponent<SpriteRenderer>();
+                if (ancestorRenderer != null && !ancestorRenderer.enabled && ancestor.parent != null && ancestor.parent.name == "Head")
+                {
+                    renderer.enabled = false;
+                    break;
+                }
+                ancestor = ancestor.parent;
+            }
+        }
+    }
+
+    internal static void InitializeSeasonalHats(GameObject avatar)
+    {
+        if (avatar == null) return;
+        foreach (var hat in avatar.GetComponentsInChildren<SantaHatScript>(true))
+        {
+            if (DateTime.Now.Month != hat.month || PlayerPrefs.GetInt("seasonalHats") != 1)
+            {
+                UnityEngine.Object.DestroyImmediate(hat.gameObject);
+                continue;
+            }
+
+            var renderer = hat.GetComponent<SpriteRenderer>();
+
+            if (renderer != null)
+                renderer.enabled = true;
+
+            if (hat.transform.childCount == 0)
+                continue;
+
+            var pompom = hat.transform.GetChild(0).GetComponent<SpriteRenderer>();
+            if (pompom != null)
+                pompom.enabled = true;
+        }
+    }
+
+    internal static void RemoveReplicaScarfArtifacts(GameObject avatar)
+    {
+        if (avatar == null) return;
+        foreach (var scarf in avatar.GetComponentsInChildren<ScarfPhysics>(true))
+            if (scarf != null) UnityEngine.Object.DestroyImmediate(scarf.gameObject);
+        foreach (var renderer in avatar.GetComponentsInChildren<SpriteRenderer>(true))
+            if (renderer != null && renderer.gameObject.name == "ScarfHold") UnityEngine.Object.DestroyImmediate(renderer.gameObject);
+    }
+
+    internal static void ApplyWeaponVisual(BodyScript body, ulong spriteName, int activeSlot, ulong[] inventorySprites)
+    {
+        var active = NetworkAvatarUtilities.FindSprite(spriteName);
+        var holstered = new Sprite[2];
+        var holsterIndex = 0;
+        for (var index = 0; index < inventorySprites.Length && holsterIndex < holstered.Length; index++)
+        {
+            if (index == activeSlot || inventorySprites[index] == 0UL) continue;
+            holstered[holsterIndex++] = NetworkAvatarUtilities.FindSprite(inventorySprites[index]);
+        }
+        foreach (var renderer in body.transform.GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (renderer.name == "testGun") renderer.sprite = active;
+            else if (renderer.name == "BackWep1") renderer.sprite = holstered[0];
+            else if (renderer.name == "BackWep2") renderer.sprite = holstered[1];
+        }
+    }
+
+    internal static Rigidbody2D ResolveLocalPart(BodyScript body, byte kind, int index)
+    {
+        if (body == null)
+            return null;
+
+        if (kind == 0)
+            return body.rb;
+
+        if (kind == 1)
+        {
+            var limbs = body.limbs ?? [];
+
+            if (index < 0 || index >= limbs.Count)
+                return null;
+
+            return limbs[index].rb;
+        }
+
+        if (kind == 2)
+        {
+            var tails = GetNetworkTailBodies(body);
+
+            if (index < 0 || index >= tails.Count)
+                return null;
+
+            return tails[index];
+        }
+
+        return null;
+    }
+
+    internal static void ApplyLocalRotationImmediately(PlayerSnapshotPose pose, Transform transform)
+    {
+        if (transform != null) transform.localRotation = Quaternion.Euler(0f, 0f, pose.Rotation);
+    }
+
+    internal static void SetRemoteLineTarget(LineRenderer line, GameObject container, PlayerSnapshotLineState state, RemoteLineInterpolation interpolation)
+    {
+        if (line == null) return;
+        if (!state.Visible)
+        {
+            line.enabled = false;
+            if (container != null) container.SetActive(false);
+            interpolation.Active = false;
+            return;
+        }
+        if (container != null) container.SetActive(true);
+        line.gameObject.SetActive(true);
+        line.enabled = true;
+        line.useWorldSpace = state.UsesWorldSpace;
+        line.startColor = state.StartColor;
+        line.endColor = state.EndColor;
+        line.startWidth = state.StartWidth;
+        line.endWidth = state.EndWidth;
+        var count = state.Points == null ? 0 : state.Points.Length;
+        var target = new Vector3[count];
+        if (count > 0) Array.Copy(state.Points, target, count);
+        if (!interpolation.Active || line.positionCount != count)
+        {
+            line.positionCount = count;
+            line.SetPositions(target);
+            interpolation.From = target;
+        }
+        else
+        {
+            interpolation.From = new Vector3[count];
+            line.GetPositions(interpolation.From);
+        }
+        interpolation.To = target;
+        interpolation.StartedAt = Time.unscaledTime;
+        interpolation.Active = true;
+    }
+
+    internal static void UpdateRemoteLineInterpolation(LineRenderer line, GameObject container, RemoteLineInterpolation interpolation)
+    {
+        if (line == null || !interpolation.Active || interpolation.To == null || interpolation.From == null) return;
+        var elapsed = Time.unscaledTime - interpolation.StartedAt;
+        if (elapsed >= 0.5f)
+        {
+            SetRemoteLineTarget(line, container, default, interpolation);
+            return;
+        }
+        var progress = Mathf.Clamp01(elapsed / SnapshotInterval);
+        for (var i = 0; i < interpolation.To.Length; i++)
+            line.SetPosition(i, Vector3.Lerp(interpolation.From[i], interpolation.To[i], progress));
+    }
+
+    internal static bool IsBurning(LimbScript limb)
+    {
+        foreach (var fire in limb.GetComponentsInChildren<FireScript>(true))
+            if (fire != null && fire.gameObject.activeInHierarchy && fire.GetComponentInParent<LimbScript>() == limb)
+                return true;
+        return false;
+    }
+
+    internal static List<Rigidbody2D> GetNetworkTailBodies(BodyScript body)
+    {
+        var result = new List<Rigidbody2D>();
+
+        if (body == null || body.tails == null)
+            return result;
+
+        var added = new HashSet<Rigidbody2D>();
+
+        foreach (var tailRoot in body.tails)
+        {
+            if (tailRoot == null)
+                continue;
+
+            CollectNetworkTailBodies(tailRoot, tailRoot, body.rb, result, added);
+        }
+
+        return result;
+    }
+
+    internal static void CollectNetworkTailBodies(Transform current, Transform tailRoot, Rigidbody2D bodyRigidbody, List<Rigidbody2D> result, HashSet<Rigidbody2D> added)
+    {
+        for (var index = 0; index < current.childCount; index++)
+        {
+            var child = current.GetChild(index);
+            var rigidbody = child.GetComponent<Rigidbody2D>();
+
+            if (rigidbody != null && rigidbody != bodyRigidbody && rigidbody.transform != tailRoot && added.Add(rigidbody))
+                result.Add(rigidbody);
+
+            CollectNetworkTailBodies(child, tailRoot, bodyRigidbody, result, added);
+        }
+    }
+
+    internal static byte FacialExpressionState(FacialExpression expression)
+    {
+        if (expression == null || expression.head == null) return 0;
+        var sprite = expression.head.sprite;
+        if (sprite == expression.normalFace) return 1;
+        if (sprite == expression.worriedFace) return 2;
+        if (sprite == expression.deadFace) return 3;
+        if (sprite == expression.halfClosedFace) return 4;
+        if (sprite == expression.sadFace) return 5;
+        if (sprite == expression.alertFace) return 6;
+        if (sprite == expression.fightFace) return 7;
+        return sprite == expression.specialSprite ? (byte)8 : (byte)0;
+    }
+
+    internal static Sprite? FacialExpressionSprite(FacialExpression expression, byte state)
+    {
+        if (expression == null) return null;
+        return state switch
+        {
+            1 => expression.normalFace,
+            2 => expression.worriedFace,
+            3 => expression.deadFace,
+            4 => expression.halfClosedFace,
+            5 => expression.sadFace,
+            6 => expression.alertFace,
+            7 => expression.fightFace,
+            8 => expression.specialSprite,
+            _ => null
+        };
+    }
+
+    internal static PlayerSnapshotLineState CreateWeaponLaserState(LineRenderer line)
+    {
+        var visible = line != null && line.enabled && line.gameObject.activeInHierarchy && line.positionCount > 0;
+        if (!visible) 
+            return new PlayerSnapshotLineState(false, false, default, default, 0f, 0f, []);
+
+        var count = Mathf.Min(line.positionCount, 16);
+        var points = new Vector3[count];
+        for (var index = 0; index < count; index++)
+            points[index] = line.GetPosition(index);
+        return new PlayerSnapshotLineState(true, line.useWorldSpace, line.startColor, line.endColor, line.startWidth, line.endWidth, points);
+    }
+
+    internal static void ApplyLineState(LineRenderer line, GameObject container, PlayerSnapshotLineState state)
+    {
+        if (!state.Visible)
+        {
+            if (line != null) line.enabled = false;
+            if (container != null) container.SetActive(false);
+            return;
+        }
+
+        if (line == null) return;
+
+        if (container != null) container.SetActive(true);
+        line.gameObject.SetActive(true);
+        line.enabled = true;
+        line.useWorldSpace = state.UsesWorldSpace;
+        line.startColor = state.StartColor;
+        line.endColor = state.EndColor;
+        line.startWidth = state.StartWidth;
+        line.endWidth = state.EndWidth;
+        line.positionCount = state.Points.Length;
+        line.SetPositions(state.Points);
+    }
+
+    internal static void ApplyTailSpriteFlip(SpriteRenderer[] sprites, bool flipped)
+    {
+        var sprite = sprites == null || sprites.Length == 0 ? null : sprites[0];
+        if (sprite == null) return;
+        var scale = sprite.transform.localScale;
+        if ((scale.y < 0f) == flipped) return;
+        scale.y = -scale.y;
+        sprite.transform.localScale = scale;
+    }
+
+    internal static void ApplyTailSpriteColor(SpriteRenderer[] sprites, Color32[] colors)
+    {
+        if (colors == null) return;
+        for (var index = 0; index < colors.Length; index++)
+        {
+            if (sprites == null || index >= sprites.Length || sprites[index] == null) continue;
+            sprites[index].color = colors[index];
+        }
+    }
+
+    internal static PlayerSnapshotTailState CreateTailBaseState(Transform reference, Transform transform, float rotation)
+    {
+        if (reference == null || transform == null)
+            return new PlayerSnapshotTailState(0f, 0f, 0f, false, null);
+
+        var delta = (Vector2)(transform.position - reference.position);
+        var renderers = transform.GetComponentsInChildren<SpriteRenderer>(true);
+        var colors = new Color32[renderers.Length];
+        for (var index = 0; index < renderers.Length; index++)
+        {
+            var color = (Color32)renderers[index].color;
+            colors[index] = color;
+        }
+        var sprite = renderers.Length == 0 ? null : renderers[0];
+        return new PlayerSnapshotTailState(delta.x, delta.y, Mathf.DeltaAngle(reference.eulerAngles.z, rotation), sprite != null && sprite.transform.localScale.y < 0f, colors);
+    }
+
+    private static List<Component> FindCharacterLights(Transform root)
+    {
+        var lights = new List<Component>();
+        foreach (var component in root.GetComponentsInChildren<Component>(true))
+            if (component != null && component.GetType().FullName == "UnityEngine.Experimental.Rendering.Universal.Light2D")
+                lights.Add(component);
+        return lights;
+    }
+
+    internal static VisualLayout GetVisualLayout(VisualLayout current, Transform root)
+    {
+        if (current != null && current.Root == root &&
+            Time.unscaledTime < current.NextValidation) return current;
+        var renderers = root.GetComponentsInChildren<SpriteRenderer>(true);
+        var lights = FindCharacterLights(root);
+        var layout = new VisualLayout
+        {
+            Root = root,
+            Renderers = renderers,
+            RendererPaths = new string[renderers.Length],
+            Lights = lights.ToArray(),
+            LightPaths = new string[lights.Count],
+            RenderersByPath = new Dictionary<string, SpriteRenderer>(renderers.Length),
+            LightsByPath = new Dictionary<string, Component>(lights.Count),
+            NextValidation = Time.unscaledTime + 1f
+        };
+        for (var index = 0; index < renderers.Length; index++)
+        {
+            var path = RendererPath(root, renderers[index]);
+            layout.RendererPaths[index] = path;
+            layout.RenderersByPath[path] = renderers[index];
+        }
+        for (var index = 0; index < layout.Lights.Length; index++)
+        {
+            var path = HierarchyPath(root, layout.Lights[index].transform);
+            layout.LightPaths[index] = path;
+            layout.LightsByPath[path] = layout.Lights[index];
+        }
+        foreach (var renderer in renderers)
+            if (renderer != null && renderer.name == "testGun")
+            {
+                layout.WeaponRenderer = renderer;
+                break;
+            }
+        return layout;
+    }
+
+    private static string HierarchyPath(Transform root, Transform transform)
+    {
+        if (transform == root) return "";
+        var indices = new List<int>();
+        var current = transform;
+        while (current != null && current != root)
+        {
+            indices.Add(current.GetSiblingIndex());
+            current = current.parent;
+        }
+        indices.Reverse();
+        return string.Join("/", indices);
+    }
+
+    private static string RendererPath(Transform root, SpriteRenderer renderer)
+    {
+        if (renderer == null) return "";
+        var renderers = renderer.GetComponents<SpriteRenderer>();
+        var componentIndex = 0;
+        for (; componentIndex < renderers.Length; componentIndex++)
+            if (renderers[componentIndex] == renderer) break;
+        return HierarchyPath(root, renderer.transform) + "#" + componentIndex;
+    }
+
+    internal static int TransformDepth(Transform transform)
+    {
+        var depth = 0;
+        while (transform != null)
+        {
+            depth++;
+            transform = transform.parent;
+        }
+        return depth;
+    }
+
+    internal static PlayerSnapshotScarfState CreateScarfState(BodyScript body)
+    {
+        var scarf = body.GetComponentInChildren<ScarfPhysics>(true);
+        var visible = scarf != null && scarf.gameObject.activeInHierarchy && scarf.pointRenderer != null;
+        if (!visible) return new PlayerSnapshotScarfState(false, default, default);
+        return new PlayerSnapshotScarfState(true, (Color32)scarf.pointRenderer.startColor,
+            (Color32)scarf.pointRenderer.endColor);
+    }
+
+    internal static bool IsCustomCharacterPath(string? path) =>
+        path?.StartsWith("char_", StringComparison.Ordinal) == true;
+
+    internal static void ReleaseCustomCharacterTemplate(string? path, GameObject? template)
+    {
+        if (IsCustomCharacterPath(path) && template != null && template.scene.IsValid() && !template.activeSelf)
+            UnityEngine.Object.Destroy(template);
+    }
+
+    internal static string CleanCloneName(string name)
+    {
+        const string suffix = "(Clone)";
+        if (name != null && name.EndsWith(suffix, StringComparison.Ordinal))
+            return name.Substring(0, name.Length - suffix.Length).Trim();
+        return name == null ? "" : name.Trim();
+    }
+
+    internal static string SanitizePlayerName(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return "Player";
+        name = name.Replace("<", "").Replace(">", "").Replace("\r", " ").Replace("\n", " ").Trim();
+        return name.Length > 32 ? name.Substring(0, 32) : name;
+    }
+
+    internal static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+
+    internal static float SpreadValue(int seed, int index)
+    {
+        if (seed == 0) return 0f;
+        unchecked
+        {
+            var value = (uint)seed + 0x9E3779B9u * (uint)(index + 1);
+            value ^= value >> 16;
+            value *= 0x85EBCA6Bu;
+            value ^= value >> 13;
+            value *= 0xC2B2AE35u;
+            value ^= value >> 16;
+            return (value & 0x00FFFFFFu) / 8388607.5f - 1f;
+        }
+    }
+
+    internal static string SpriteId(Sprite sprite)
+    {
+        if (sprite == null) return "";
+        string cached;
+        if (spriteIdCache.TryGetValue(sprite, out cached)) return cached;
+        cached = BaseSpriteId(sprite) + "\n" + TextureSignature(sprite.texture);
+        spriteIdCache[sprite] = cached;
+        return cached;
+    }
+
+    private static string BaseSpriteId(Sprite sprite)
+    {
+        if (sprite == null) return "";
+        var textureName = sprite.texture == null ? "" : sprite.texture.name;
+        return sprite.name + "\n" + textureName + "\n" +
+            sprite.rect.x.ToString(CultureInfo.InvariantCulture) + "," +
+            sprite.rect.y.ToString(CultureInfo.InvariantCulture) + "," +
+            sprite.rect.width.ToString(CultureInfo.InvariantCulture) + "," +
+            sprite.rect.height.ToString(CultureInfo.InvariantCulture);
+    }
+
+    private static string TextureSignature(Texture2D texture)
+    {
+        if (texture == null) return "";
+        string cached;
+        if (textureSignatureCache.TryGetValue(texture, out cached)) return cached;
+        try
+        {
+            var hash = 2166136261u;
+            foreach (var pixel in texture.GetPixels32())
+            {
+                hash = unchecked((hash ^ pixel.r) * 16777619u);
+                hash = unchecked((hash ^ pixel.g) * 16777619u);
+                hash = unchecked((hash ^ pixel.b) * 16777619u);
+                hash = unchecked((hash ^ pixel.a) * 16777619u);
+            }
+            cached = texture.width + "x" + texture.height + ":" + hash.ToString("X8");
+        }
+        catch (UnityException)
+        {
+            cached = "";
+        }
+        textureSignatureCache[texture] = cached;
+        return cached;
+    }
+
+    internal static Sprite FindSprite(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        Sprite cached;
+        if (spriteCache.TryGetValue(id, out cached) && cached != null) return cached;
+        var separator = id.LastIndexOf('\n');
+        if (separator < 1 || separator == id.Length - 1) return null;
+        var baseId = id.Substring(0, separator);
+        var textureSignature = id.Substring(separator + 1);
+        foreach (var sprite in Resources.FindObjectsOfTypeAll<Sprite>())
+        {
+            if (BaseSpriteId(sprite) != baseId || TextureSignature(sprite.texture) != textureSignature) continue;
+            spriteCache[id] = sprite;
+            return sprite;
+        }
+        return null;
+    }
+
+    internal static Sprite FindSprite(ulong spriteId)
+    {
+        if (spriteId == 0UL) return null;
+        foreach (var sprite in Resources.FindObjectsOfTypeAll<Sprite>())
+            if (sprite != null && NetworkWireId.FromString(SpriteId(sprite)) == spriteId) return sprite;
+        return null;
+    }
+    
+    internal sealed class VisualLayout
+    {
+        internal Transform Root;
+        internal SpriteRenderer[] Renderers;
+        internal string[] RendererPaths;
+        internal Component[] Lights;
+        internal string[] LightPaths;
+        internal Dictionary<string, SpriteRenderer> RenderersByPath;
+        internal Dictionary<string, Component> LightsByPath;
+        internal SpriteRenderer WeaponRenderer;
+        internal float NextValidation;
+    }
+
+    internal readonly struct RendererVisualState
+    {
+        internal readonly string Path;
+        internal readonly bool Visible;
+        internal readonly Color Color;
+        internal readonly bool FlipX;
+        internal readonly bool FlipY;
+
+        internal RendererVisualState(string path, bool visible, Color color, bool flipX, bool flipY)
+        {
+            Path = path ?? "";
+            Visible = visible;
+            Color = color;
+            FlipX = flipX;
+            FlipY = flipY;
+        }
+    }
+
+    internal readonly struct LightVisualState
+    {
+        internal readonly string Path;
+        internal readonly bool Visible;
+        internal readonly float Intensity;
+        internal readonly Color Color;
+
+        internal LightVisualState(string path, bool visible, float intensity, Color color)
+        {
+            Path = path ?? "";
+            Visible = visible;
+            Intensity = intensity;
+            Color = color;
+        }
+    }
+
+    internal sealed class RemoteLineInterpolation
+    {
+        internal Vector3[] From;
+        internal Vector3[] To;
+        internal float StartedAt;
+        internal bool Active;
+    }
+    
+    internal sealed class PlayerVisualState
+    {
+        internal readonly RendererVisualState[] Renderers;
+        internal readonly LightVisualState[] Lights;
+        internal readonly byte[] FacialExpressions;
+
+        internal PlayerVisualState(RendererVisualState[] renderers, LightVisualState[] lights, byte[] facialExpressions)
+        {
+            Renderers = renderers ?? [];
+            Lights = lights ?? [];
+            FacialExpressions = facialExpressions ?? Array.Empty<byte>();
+        }
+
+        internal static bool Equals(PlayerVisualState left, PlayerVisualState right)
+        {
+            if (ReferenceEquals(left, right)) return true;
+            if (left == null || right == null || left.Renderers.Length != right.Renderers.Length ||
+                left.Lights.Length != right.Lights.Length || left.FacialExpressions.Length != right.FacialExpressions.Length)
+                return false;
+            for (var index = 0; index < left.Renderers.Length; index++)
+            {
+                var a = left.Renderers[index]; var b = right.Renderers[index];
+                if (a.Path != b.Path || a.Visible != b.Visible || a.Color != b.Color || a.FlipX != b.FlipX || a.FlipY != b.FlipY)
+                    return false;
+            }
+            for (var index = 0; index < left.Lights.Length; index++)
+            {
+                var a = left.Lights[index]; var b = right.Lights[index];
+                if (a.Path != b.Path || a.Visible != b.Visible || a.Intensity != b.Intensity || a.Color != b.Color)
+                    return false;
+            }
+            for (var index = 0; index < left.FacialExpressions.Length; index++)
+                if (left.FacialExpressions[index] != right.FacialExpressions[index]) return false;
+            return true;
+        }
+    }
+}

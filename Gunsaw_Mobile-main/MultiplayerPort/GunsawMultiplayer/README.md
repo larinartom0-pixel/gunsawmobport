@@ -1,0 +1,149 @@
+# Gunsaw Multiplayer Mod
+
+> This is an unofficial multiplayer mod for [Gunsaw](https://orsonik.itch.io/gunsaw-demo). It is actively being developed and
+> can contain desyncs, crashes, incomplete mechanics, and compatibility issues
+
+I only recently learned that another multiplayer project for Gunsaw has been in development, and until then I had no idea it existed. I sincerely wish you the best with your project and hope it continues to grow. My goal is simply to contribute to the community by providing a multiplayer experience and a platform for creating and testing custom maps and ideas :)
+
+![lobbyui](img/MPUI.png)
+![clb](img/CLB.png)
+![COOP](img/Coop.png)
+[![PVP](img/PvP.png)](https://youtu.be/LoKfURymy3c?si=6nA0JOXsJi0h0Tlp)
+![GG](img/GG.png)
+![BO](img/Blackout.png)
+![BO+](img/Blackout+.png)
+[![PH](img/PropHunt.png)](https://youtu.be/lIiawFec4HM?si=wMbhd0q6I916qxPI)
+![CProps](img/CProps.png)
+![CoLE](img/CoLE.png)
+
+YT: [Showcase](https://youtu.be/aYmxX_OQOis) | [Gameplay](https://youtu.be/p0NstRIiTQ8)
+
+MP Features:
+
+- Text chat
+- Player nametags and off-screen teammate markers
+- Configurable respawning
+- Player-to-player collisions can be enabled or disabled
+- Multiplayer scoreboard with kills, deaths, accuracy, headshots and ranks
+- Mission MVP and multiplayer leaderboard
+- When a player dies, they either respawn or enter spectator mode
+- Players can grab each other with the gravity laser
+- Players can carry each other
+- Players can ride in the same vehicle
+- Players can suggest custom levels to the Host
+- Team mode with team selection, team scores and team spawn points
+- Configurable starting and respawn weapons and ammo
+- Configurable number of lives per level
+- P2P and Relay connection modes
+- Discord RPC
+
+MP Chat commands:
+> Pressing TAB automatically completes what you have typed
+- /spawn - teleports to spawn
+- /kill - kills you
+- /tp <name> - teleports to the player
+- /ban <name> - ban a player (by IP for 1 hour)
+- /kick <name> - kick a player
+- /me <text> - send a text message about the performer to the chat, written from the perspective of a third party
+- /swap <specie> - change specie
+- /changeteam - open the team selection UI
+- /balanceteams - balance the teams (in terms of the number of players)
+
+Props:
+- NPC spawner
+- Arsenal
+- Logic gates (nand, and, or, xor, t-trigger, d-trigger, clock, rnd...). Guides: [RU](https://github.com/Pan4ur/Gunsaw-Multiplayer-Mod/wiki/Logic-Props-Guide-RU) | [ENG](https://github.com/Pan4ur/Gunsaw-Multiplayer-Mod/wiki/Logic-Props-Guide-EN)
+- Lamps now have an id to toggle and [angle](img/lamp_angle.png)
+- Player spawn points now have a Team ID field: 0 = first team in TEAMS CFG, 1 = second, etc. Leave it empty for a shared spawn
+- Weapons (props) now have a respawn time
+- One-time buttons can be reactivated, but you can set "Activate Once = 2" if you are certain that they will not lead to a soft-lock
+- Medical station
+
+## Installation
+
+1. Download [Gunsaw](https://orsonik.itch.io/gunsaw-demo/purchase)
+2. Extract the game to C:\Games\Gunsaw (or another folder)
+3. Start the unmodified game once, then close it
+4. Install [BepInEx](https://github.com/bepinex/bepinex/releases) into the game folder — the folder that contains the `Gunsaw.exe`
+5. Download `GunsawMultiplayer.dll` from [releases](https://github.com/Pan4ur/Gunsaw-Multiplayer-Mod/releases)
+6. Copy the `GunsawMultiplayer.dll` to ```<Gunsaw folder>\BepInEx\plugins\GunsawMultiplayer.dll```
+7. Start Gunsaw, open the **Multiplayer** menu at bottom-left corner, and create or join a lobby
+8. Smash your friends in every way possible
+
+> [!WARNING]
+> **LINUX ONLY**
+>
+> Install win version of BepInEx!!!
+> 
+> [Add winhttp to the libs](https://docs.bepinex.dev/articles/advanced/proton_wine.html)
+>
+> Add `LC_ALL=ru_RU.UTF-8` if you need to see Russian letters
+
+<details>
+<summary>Detailed</summary>
+      
+![guide](img/guide.png)
+      
+</details>
+
+## Custom levels
+
+1. Create and export a level in Gunsaw's level editor or copy it [here](https://gunsaw-level-codes.jimmyking.dev/)
+2. Host a multiplayer lobby
+3. In the multiplayer window, choose **Paste**. The exported level code must be
+   in the clipboard
+4. Confirm that the status says the level is loaded, then choose **Start**
+
+## Default binds
+
+- ENTER - Open chat
+- TAB - Open player list
+- C - Carry player (You need to aim at him with your sights)
+- E - Reactivate one-time triggers
+- B - Play a whine
+- L - Toggle headlamp (in Blackout mode)
+- Right Shift - Open MP UI mid-game
+
+## Crashes
+
+You'll most likely encounter crashes. If you see this window, please copy the error message and open an issue describing what you were doing before the crash occurred
+
+![crash](img/crash.png)
+
+## Building the mod
+
+You need the .NET SDK and a local Gunsaw installation whose required managed assemblies are
+available in `GunsawMultiplayer/lib/`. For the standard local installation, the source DLLs are located in `Gunsaw\BepInEx\core\` and `Gunsaw\Gunsaw_Data\Managed\`. Copy `BepInEx.dll` and `0Harmony.dll` from the `BepInEx\core` directory, and `Assembly-CSharp.dll` together with the required `UnityEngine*.dll` files from the `Gunsaw_Data\Managed` directory into `GunsawMultiplayer\lib\`. These game DLLs are not included in the repository and must be obtained from your own Gunsaw installation.
+
+```powershell
+dotnet build .\GunsawMultiplayer.csproj -c Release
+```
+
+## Running your own lobby server
+
+The relay/lobby service lives in [LobbyServer](https://github.com/Pan4ur/Gunsaw-Lobby-Server)
+
+## Headless mode
+
+This mode launches Gunsaw without graphics in minimized mode. As a result, GPU usage drops to zero and RAM usage decreases slightly. This is necessary for hosting a lobby 24/7, for example, on a VPS. Players can also manage the lobby through voting
+
+[Guide on Wiki](https://github.com/Pan4ur/Gunsaw-Multiplayer-Mod/wiki/Headless-guide)
+
+## Contributing
+
+Pull requests are very welcome
+
+## Credits
+
+- [Orsoniks](https://github.com/Orsoniks) for **Gunsaw**
+- [BepInEx team](https://github.com/BepInEx) for [BepInEx](https://github.com/BepInEx/BepInEx), [HarmonyX](https://github.com/BepInEx/HarmonyX) and [AssemblyPublicizer](https://github.com/BepInEx/BepInEx.AssemblyPublicizer)
+- [OpenAI](https://github.com/OPENAI) for **GPT 5.6 Sol**
+- [Rushell](https://github.com/rushellxyz) & Sturnn - for contributions to testing and development
+- [Jimmyking](https://github.com/jimmyking9999999) for [gunsaw-level-codes](https://gunsaw-level-codes.jimmyking.dev/)
+
+## Disclaimer
+
+This is a community-made, unofficial modification. It is not affiliated with, endorsed by,
+or supported by Orsoniks or the developers of Gunsaw. This repository does not claim ownership
+of Gunsaw, its characters, assets, code, or any other original-game rights. You must obtain
+Gunsaw from its official source before using this mod

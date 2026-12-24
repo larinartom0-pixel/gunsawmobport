@@ -1,0 +1,16 @@
+<!--
+  HGSoft Gunsaw Mobile multiplayer: the mod relies on reflection (AccessTools, packet
+  registries, addon API) over itself and the game, so keep these assemblies whole.
+-->
+<linker>
+  <assembly fullname="GunsawMultiplayer" preserve="all" />
+  <assembly fullname="BepInEx" preserve="all" />
+  <assembly fullname="0Harmony" preserve="all" />
+  <assembly fullname="Assembly-CSharp" preserve="all" />
+  <assembly fullname="UnityEngine.UI" preserve="all" />
+  <assembly fullname="Unity.TextMeshPro" preserve="all" />
+  <assembly fullname="Unity.RenderPipelines.Universal.Runtime" preserve="all" />
+  <assembly fullname="System.IO.Compression" preserve="all" />
+  <!-- HG Crossplay (shared Plaza with Casualties: Unknown Mobile) -->
+  <assembly fullname="LiteNetLib" preserve="all" />
+</linker>

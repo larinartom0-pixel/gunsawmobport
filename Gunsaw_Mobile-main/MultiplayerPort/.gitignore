@@ -1,0 +1,7 @@
+/.game/
+**/bin/
+**/obj/
+/out/
+*.log
+# root .gitignore drops Unity-generated *.csproj; these are hand-written
+!*.csproj
